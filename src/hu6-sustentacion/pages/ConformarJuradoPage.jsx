@@ -5,6 +5,7 @@ import PageHead from '../../shared/components/PageHead.jsx';
 import EmptyState from '../../shared/components/EmptyState.jsx';
 import Alert from '../../shared/components/Alert.jsx';
 import { useToast } from '../../shared/components/ToastProvider.jsx';
+import usePeriodoSustentacion from '../hooks/usePeriodoSustentacion.js';
 import useSustentaciones from '../hooks/useSustentaciones.js';
 import EstadoConexion from '../components/EstadoConexion.jsx';
 import {
@@ -27,6 +28,7 @@ export default function ConformarJuradoPage() {
   const navigate = useNavigate();
   const { mostrar } = useToast();
   const { datos, guardarJurado, cargando, errorCarga } = useSustentaciones();
+  const { semestre } = usePeriodoSustentacion();
   const sustentacion = buscarSustentacion(datos, id);
 
   // Copia local del jurado: solo se guarda al pulsar "Confirmar jurado"
@@ -41,7 +43,7 @@ export default function ConformarJuradoPage() {
 
   if (!sustentacion) {
     return (
-      <PageLayout footerDetalle="coordinación TFC 2026-2">
+      <PageLayout footerDetalle={`coordinación TFC ${semestre}`}>
         <div className="card" style={{ maxWidth: 560, margin: '0 auto' }}>
           <EmptyState icono="?" titulo="Sustentación no encontrada">
             <Link to="/admin/sustentaciones" className="btn btn--outline">Volver a sustentaciones</Link>

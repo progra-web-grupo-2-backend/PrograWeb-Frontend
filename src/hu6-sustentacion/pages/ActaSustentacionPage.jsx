@@ -5,6 +5,7 @@ import PageHead from '../../shared/components/PageHead.jsx';
 import EmptyState from '../../shared/components/EmptyState.jsx';
 import Alert from '../../shared/components/Alert.jsx';
 import { useToast } from '../../shared/components/ToastProvider.jsx';
+import usePeriodoSustentacion from '../hooks/usePeriodoSustentacion.js';
 import useSustentaciones from '../hooks/useSustentaciones.js';
 import EstadoConexion from '../components/EstadoConexion.jsx';
 import { buscarSustentacion, buscarTrabajo, notaFinal, revisarActa } from '../services/sustentacionesService.js';
@@ -29,6 +30,7 @@ export default function ActaSustentacionPage() {
   const navigate = useNavigate();
   const { mostrar } = useToast();
   const { datos, guardarBorrador, registrarActa, cargando, errorCarga } = useSustentaciones();
+  const { semestre } = usePeriodoSustentacion();
   const sustentacion = buscarSustentacion(datos, id);
 
   // Copia local del acta (empieza desde el borrador guardado, si existe)
@@ -44,7 +46,7 @@ export default function ActaSustentacionPage() {
 
   if (!sustentacion) {
     return (
-      <PageLayout footerDetalle="coordinación TFC 2026-2">
+      <PageLayout footerDetalle={`coordinación TFC ${semestre}`}>
         <div className="card" style={{ maxWidth: 560, margin: '0 auto' }}>
           <EmptyState icono="?" titulo="Sustentación no encontrada">
             <Link to="/admin/sustentaciones" className="btn btn--outline">Volver a sustentaciones</Link>

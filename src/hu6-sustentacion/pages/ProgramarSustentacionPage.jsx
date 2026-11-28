@@ -5,6 +5,7 @@ import PageHead from '../../shared/components/PageHead.jsx';
 import EmptyState from '../../shared/components/EmptyState.jsx';
 import Alert from '../../shared/components/Alert.jsx';
 import { useToast } from '../../shared/components/ToastProvider.jsx';
+import usePeriodoSustentacion from '../hooks/usePeriodoSustentacion.js';
 import useSustentaciones from '../hooks/useSustentaciones.js';
 import EstadoConexion from '../components/EstadoConexion.jsx';
 import {
@@ -39,6 +40,7 @@ export default function ProgramarSustentacionPage() {
   const navigate = useNavigate();
   const { mostrar } = useToast();
   const { datos, programar, reprogramar, cargando, errorCarga } = useSustentaciones();
+  const { semestre, ventana } = usePeriodoSustentacion();
 
   const actual = id ? buscarSustentacion(datos, id) : null; // solo al reprogramar
   const esReprogramacion = Boolean(id);
@@ -73,9 +75,9 @@ export default function ProgramarSustentacionPage() {
 
   const pagina = (contenido) => (
     <PageLayout
-      headerSlot={<SlotDato etiqueta="Periodo" valor="2026-2" />}
-      navInfo={`Ventana de sustentaciones ${formatearCorta(VENTANA.inicio)} – ${formatearCorta(VENTANA.fin)}`}
-      footerDetalle="coordinación TFC 2026-2"
+      headerSlot={<SlotDato etiqueta="Periodo" valor={semestre} />}
+      navInfo={`Ventana de sustentaciones ${formatearCorta(ventana.inicio)} – ${formatearCorta(ventana.fin)}`}
+      footerDetalle={`coordinación TFC ${semestre}`}
     >
       {contenido}
     </PageLayout>
@@ -103,7 +105,11 @@ export default function ProgramarSustentacionPage() {
     );
   }
 
-  const trabajo = buscarTrabajo(datos, form.trabajoCodigo);
+  // Al entrar directo por URL el formulario se sincroniza en el efecto de arriba; mientras tanto
+  // se usa el trabajo de la sustentación (reprogramar) o el primero disponible, para no dejar la página en blanco.
+  const codigoElegido = form.trabajoCodigo || actual?.trabajoCodigo || codigo || disponibles[0]?.codigo;
+  const trabajo = buscarTrabajo(datos, codigoElegido);
+  if (!trabajo) return <EstadoConexion cargando />;
   const virtual = form.modalidad === 'Virtual';
   const sala = SALAS.find((s) => s.id === form.salaId);
 
@@ -139,11 +145,11 @@ export default function ProgramarSustentacionPage() {
     }
     try {
       if (esReprogramacion) {
-        await reprogramar(id, form);
+        await reprogramar(id, { ...form, trabajoCodigo: codigoElegido });
         mostrar({ tipo: 'exito', titulo: 'Sustentación reprogramada', mensaje: 'La nueva fecha quedó guardada en PostgreSQL.' });
         navigate('/admin/sustentaciones');
       } else {
-        const nuevaId = await programar(form);
+        const nuevaId = await programar({ ...form, trabajoCodigo: codigoElegido });
         mostrar({ tipo: 'exito', titulo: 'Sustentación programada', mensaje: 'La fecha quedó guardada en PostgreSQL. Ahora conforma el jurado (paso 2 de 3).' });
         navigate(`/admin/sustentaciones/${nuevaId}/jurado`);
       }
@@ -173,7 +179,7 @@ export default function ProgramarSustentacionPage() {
               id="hu6-trabajo"
               className="select"
               style={{ fontFamily: 'var(--font-display)', fontSize: 17 }}
-              value={form.trabajoCodigo}
+              value={codigoElegido}
               disabled={esReprogramacion}
               onChange={(e) => cambiar('trabajoCodigo', e.target.value)}
             >
