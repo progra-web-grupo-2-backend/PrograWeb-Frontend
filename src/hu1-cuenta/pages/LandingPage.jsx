@@ -50,7 +50,7 @@ export default function LandingPage() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
             <div>
               <h2>Asesores con cupo disponible</h2>
-              <p className="text-muted text-aux">Actualizado al 06/09/2026</p>
+              <p className="text-muted text-aux">Según el cupo que registra cada asesor</p>
             </div>
             <Link to="/asesores">Ver el directorio completo</Link>
           </div>
