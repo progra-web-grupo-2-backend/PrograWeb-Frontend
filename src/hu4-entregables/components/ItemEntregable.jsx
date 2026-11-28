@@ -62,7 +62,7 @@ export default function ItemEntregable({ entregable: e, trato, onRegistrar, onAm
       <div className="hu4-item__acciones">
         {e.bloqueado && <span className="text-muted hu4-item__bloqueado">Bloqueado</span>}
         {!e.bloqueado && e.avances.length > 0 && !e.puedeRegistrar && (
-          <Link to="/estudiante/retroalimentacion">Ver historial</Link>
+          <Link to={`/estudiante/retroalimentacion/historial/${e.id}`}>Ver historial</Link>
         )}
         {e.puedeRegistrar && (
           <button className={`btn ${vencido ? 'btn--danger' : 'btn--primary'}`} onClick={() => onRegistrar(e)}>
