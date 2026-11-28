@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import EmptyState from '../../shared/components/EmptyState.jsx';
 import { useAuth } from '../../hu1-cuenta/context/AuthContext.jsx';
+import usePeriodoSustentacion from '../hooks/usePeriodoSustentacion.js';
 import useSustentaciones from '../hooks/useSustentaciones.js';
 import EstadoConexion from '../components/EstadoConexion.jsx';
 import { buscarDocente, buscarSustentacion, buscarTrabajo, nombreDocente, notaFinal } from '../services/sustentacionesService.js';
@@ -18,6 +19,7 @@ export default function ActaImpresionPage() {
   const navigate = useNavigate();
   const { usuario } = useAuth();
   const { datos, cargando, errorCarga } = useSustentaciones();
+  const { semestre } = usePeriodoSustentacion();
 
   const sustentacion = buscarSustentacion(datos, id);
   const trabajo = sustentacion ? buscarTrabajo(datos, sustentacion.trabajoCodigo) : null;
@@ -58,7 +60,7 @@ export default function ActaImpresionPage() {
         <header className="hu6-hoja__encabezado">
           <p className="text-label">Universidad de Lima · Facultad de Ingeniería</p>
           <h1 style={{ fontSize: 22, lineHeight: '30px', margin: '6px 0' }}>Acta de sustentación de trabajo de fin de carrera</h1>
-          <p className="text-muted text-aux">Código {trabajo.codigo} · Semestre 2026-2</p>
+          <p className="text-muted text-aux">Código {trabajo.codigo} · Semestre {semestre}</p>
         </header>
 
         <p className="text-label">Título</p>

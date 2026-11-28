@@ -5,6 +5,8 @@ import PageHead from '../../shared/components/PageHead.jsx';
 import EmptyState from '../../shared/components/EmptyState.jsx';
 import { useToast } from '../../shared/components/ToastProvider.jsx';
 import { useAuth } from '../../hu1-cuenta/context/AuthContext.jsx';
+import usePeriodoSustentacion from '../hooks/usePeriodoSustentacion.js';
+import TrabajoChip from '../../hu2-trabajo/components/TrabajoChip.jsx';
 import useSustentaciones from '../hooks/useSustentaciones.js';
 import EstadoConexion from '../components/EstadoConexion.jsx';
 import {
@@ -14,7 +16,6 @@ import {
   sustentacionDeTrabajo,
   trabajoDeEstudiante,
 } from '../services/sustentacionesService.js';
-import { VENTANA } from '../data/datosSemilla.js';
 import { HOY, diaSemana, diasEntre, formatearCorta, formatearFecha, restarDiasHabiles } from '../utils/fechas.js';
 import { SlotTrabajo } from '../components/SlotsCabecera.jsx';
 import ListaJurado from '../components/ListaJurado.jsx';
@@ -28,6 +29,7 @@ export default function MiSustentacionPage() {
   const { mostrar } = useToast();
   const navigate = useNavigate();
   const { datos, cargando, errorCarga } = useSustentaciones();
+  const { textoNav, ventana } = usePeriodoSustentacion();
   const [verRequisitos, setVerRequisitos] = useState(false);
 
   const trabajo = trabajoDeEstudiante(datos, usuario.id);
@@ -39,8 +41,8 @@ export default function MiSustentacionPage() {
   if (!sustentacion) {
     return (
       <PageLayout
-        headerSlot={trabajo && <SlotTrabajo titulo={trabajo.titulo} avance={100} />}
-        navInfo="Etapa 5 de 5 · sustentaciones"
+        headerSlot={<TrabajoChip />}
+        navInfo={textoNav}
         footerDetalle={trabajo ? trabajo.codigo : 'sin sustentación programada'}
       >
         <PageHead migas="Mi trabajo · Mi sustentación" titulo="Mi sustentación" />
@@ -48,7 +50,7 @@ export default function MiSustentacionPage() {
           <EmptyState
             icono="▤"
             titulo="Aún no tienes fecha de sustentación"
-            texto={`La coordinación programa las sustentaciones de los trabajos concluidos entre el ${formatearCorta(VENTANA.inicio)} y el ${formatearFecha(VENTANA.fin)}. Te avisaremos por correo con la fecha, hora, sala y jurado.`}
+            texto={`La coordinación programa las sustentaciones de los trabajos concluidos entre el ${formatearCorta(ventana.inicio)} y el ${formatearFecha(ventana.fin)}. Te avisaremos por correo con la fecha, hora, sala y jurado.`}
           >
             <button className="btn btn--outline" onClick={() => setVerRequisitos(true)}>Ver requisitos de sustentación</button>
           </EmptyState>
@@ -83,8 +85,8 @@ export default function MiSustentacionPage() {
 
     return (
       <PageLayout
-        headerSlot={<SlotTrabajo titulo={trabajo.titulo} avance={100} />}
-        navInfo="Etapa 5 de 5 · sustentaciones"
+        headerSlot={<TrabajoChip />}
+        navInfo={textoNav}
         footerDetalle={trabajo.codigo}
       >
         <PageHead

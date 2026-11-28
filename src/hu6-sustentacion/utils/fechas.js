@@ -1,8 +1,8 @@
 // Utilidades de fechas de la HU-6.
 // Las fechas se guardan como texto 'AAAA-MM-DD' y las horas como 'HH:MM'.
 
-// "Hoy" fijo para la demo (misma fecha que usan las demás historias: 06/09/2026).
-export const HOY = '2026-09-06';
+// "Hoy" en la zona horaria de Lima (AAAA-MM-DD).
+export const HOY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
 
 const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import PageLayout from '../../shared/components/PageLayout.jsx';
 import PageHead from '../../shared/components/PageHead.jsx';
 import EmptyState from '../../shared/components/EmptyState.jsx';
+import usePeriodoSustentacion from '../hooks/usePeriodoSustentacion.js';
 import useSustentaciones from '../hooks/useSustentaciones.js';
 import EstadoConexion from '../components/EstadoConexion.jsx';
 import {
@@ -25,6 +26,7 @@ const BADGE_ESTADO = {
 /** Listado de sustentaciones del periodo · rol Administrador. */
 export default function SustentacionesPage() {
   const { datos, cargando, errorCarga } = useSustentaciones();
+  const { semestre, ventana } = usePeriodoSustentacion();
   const resumen = resumenPeriodo(datos);
   const porProgramar = trabajosPorProgramar(datos);
   // Copia ordenada por fecha y hora (sort modifica el arreglo, por eso se copia)
@@ -34,9 +36,9 @@ export default function SustentacionesPage() {
 
   return (
     <PageLayout
-      headerSlot={<SlotDato etiqueta="Periodo" valor="2026-2" />}
-      navInfo={`Ventana de sustentaciones ${formatearCorta(VENTANA.inicio)} – ${formatearCorta(VENTANA.fin)}`}
-      footerDetalle="coordinación TFC 2026-2"
+      headerSlot={<SlotDato etiqueta="Periodo" valor={semestre} />}
+      navInfo={`Ventana de sustentaciones ${formatearCorta(ventana.inicio)} – ${formatearCorta(ventana.fin)}`}
+      footerDetalle={`coordinación TFC ${semestre}`}
     >
       <PageHead
         migas="Inicio · Sustentaciones"

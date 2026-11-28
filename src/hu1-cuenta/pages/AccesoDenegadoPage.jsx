@@ -9,8 +9,8 @@ import { useDatos } from '../../shared/context/DatosContext.jsx';
 export default function AccesoDenegadoPage({ rutaSolicitada, rolesRequeridos = [] }) {
   const { contacto: CONTACTO } = useDatos();
   const { usuario } = useAuth();
-  const requerido = rolesRequeridos.map((r) => ROL_INFO[r].label).join(' o ');
-  const actual = ROL_INFO[usuario.rol].label;
+  const requerido = [...new Set(rolesRequeridos.map((r) => ROL_INFO[r]?.label ?? r))].join(' o ');
+  const actual = ROL_INFO[usuario.rol]?.label ?? usuario.rol;
   const identificador = usuario.rol === 'estudiante' ? 'tu código de alumno' : 'tu correo institucional';
   const asunto = encodeURIComponent(`Acceso a ${rutaSolicitada}`);
 
