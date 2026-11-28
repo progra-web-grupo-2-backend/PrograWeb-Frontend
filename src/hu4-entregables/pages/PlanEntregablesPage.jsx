@@ -160,7 +160,9 @@ export default function PlanEntregablesPage() {
                 {retro.entregable.nombre} · v{retro.version} · {retro.estado}
               </p>
               <p className="text-muted">«{retro.revision.comentario}»</p>
-              <Link to="/estudiante/retroalimentacion">Ver todas las revisiones</Link>
+              <Link to={`/estudiante/retroalimentacion?entregable=${retro.entregable.id}&version=${retro.id}`}>
+                Ver todas las revisiones
+              </Link>
             </section>
           )}
         </aside>
